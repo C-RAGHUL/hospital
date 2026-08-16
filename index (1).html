@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GH — Care that keeps you steady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6F9F7;
+    --bg-alt: #EEF3EF;
+    --ink: #16221E;
+    --ink-soft: #4C5C55;
+    --teal: #123F3B;
+    --teal-2: #1F5C54;
+    --sage: #6E9484;
+    --coral: #E2643F;
+    --coral-dark: #C24E2C;
+    --line: #D7E1DA;
+    --white: #FFFFFF;
+    --radius: 6px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--teal);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* Skip link / focus */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--coral);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    background:var(--teal);
+    color:#DCEAE5;
+    font-size:13px;
+  }
+  .topbar .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:9px;
+    padding-bottom:9px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .topbar-emergency{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:500;
+  }
+  .topbar-emergency strong{
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.03em;
+  }
+  .pulse-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--coral);
+    display:inline-block;
+    animation:dotpulse 1.8s ease-in-out infinite;
+    flex-shrink:0;
+  }
+  @keyframes dotpulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.4; transform:scale(1.3); }
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:rgba(246,249,247,0.92);
+    backdrop-filter:blur(8px);
+    position:sticky; top:0; z-index:50;
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:20px;
+    color:var(--teal);
+  }
+  .brand-mark{
+    width:30px; height:30px;
+    flex-shrink:0;
+  }
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+  }
+  .nav-links a{ transition:color .15s ease; position:relative; }
+  .nav-links a:hover{ color:var(--teal); }
+  .nav-cta{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:11px 22px;
+    border-radius:var(--radius);
+    font-weight:600;
+    font-size:14.5px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--coral);
+    color:#fff;
+  }
+  .btn-primary:hover{ background:var(--coral-dark); transform:translateY(-1px); }
+  .btn-ghost{
+    border-color:var(--teal);
+    color:var(--teal);
+    background:transparent;
+  }
+  .btn-ghost:hover{ background:var(--teal); color:#fff; }
+  .btn-outline-light{
+    border-color:rgba(255,255,255,.5);
+    color:#fff;
+  }
+  .btn-outline-light:hover{ background:rgba(255,255,255,.12); }
+
+  @media(max-width:880px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:76px 0 0;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:50px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal-2);
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:99px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 56px);
+    line-height:1.06;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--coral);
+  }
+  .hero p.lede{
+    font-size:17.5px;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:38px;
+  }
+  .hero-meta{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    color:var(--teal);
+  }
+  .hero-meta div span{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.03em;
+  }
+
+  /* EKG signature visual */
+  .hero-visual{
+    position:relative;
+    background:var(--teal);
+    border-radius:14px;
+    aspect-ratio:1/1.02;
+    overflow:hidden;
+    box-shadow:0 24px 60px -20px rgba(18,63,59,0.45);
+  }
+  .hero-visual svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+  .ekg-line{
+    fill:none;
+    stroke:#8FD9C4;
+    stroke-width:2.2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(143,217,196,0.5));
+  }
+  .ekg-glow{
+    fill:none;
+    stroke:var(--coral);
+    stroke-width:2.6;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:12 1400;
+    stroke-dashoffset:0;
+    animation:travel 5.5s linear infinite;
+  }
+  @keyframes travel{
+    0%{ stroke-dashoffset:1400; }
+    100%{ stroke-dashoffset:0; }
+  }
+  .hero-visual-card{
+    position:absolute;
+    left:24px; right:24px; bottom:24px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    backdrop-filter:blur(6px);
+    border-radius:10px;
+    padding:16px 18px;
+    color:#EAF3F0;
+  }
+  .hero-visual-card .top{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    color:#B9D6CC;
+    margin-bottom:6px;
+  }
+  .hero-visual-card .bpm{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    color:#fff;
+  }
+  .hero-visual-label{
+    position:absolute;
+    top:22px; left:24px;
+    color:#B9D6CC;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.05em;
+  }
+
+  @media(max-width:880px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-visual{ max-width:420px; margin:0 auto; }
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--bg-alt);
+    margin-top:70px;
+  }
+  .strip .wrap{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:18px;
+    padding:22px 32px;
+  }
+  .strip-item{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--teal-2);
+  }
+  .strip-item strong{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    color:var(--teal);
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{ padding:100px 0; }
+  .section-head{
+    max-width:620px;
+    margin-bottom:56px;
+  }
+  .section-head .eyebrow{ margin-bottom:16px; }
+  .section-head h2{
+    font-size:clamp(28px,3.2vw,40px);
+    margin-bottom:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .service-card{
+    background:var(--white);
+    padding:34px 30px;
+    transition:background .2s ease;
+  }
+  .service-card:hover{ background:var(--bg-alt); }
+  .service-icon{
+    width:42px; height:42px;
+    margin-bottom:20px;
+    color:var(--coral);
+  }
+  .service-card h3{
+    font-size:19px;
+    margin-bottom:10px;
+  }
+  .service-card p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  @media(max-width:880px){
+    .services-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- PATHWAY (real sequence -> numbered ok) ---------- */
+  .pathway{
+    background:var(--teal);
+    border-radius:16px;
+    padding:64px 56px;
+    color:#EAF3F0;
+  }
+  .pathway .section-head h2, .pathway .section-head p{ color:#fff; }
+  .pathway .section-head p{ color:#B9D6CC; }
+  .pathway-steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+  }
+  .pathway-step{
+    border-top:2px solid rgba(255,255,255,0.25);
+    padding-top:20px;
+  }
+  .pathway-step .num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--coral);
+    font-size:13px;
+    display:block;
+    margin-bottom:14px;
+  }
+  .pathway-step h3{
+    color:#fff;
+    font-size:17px;
+    margin-bottom:8px;
+  }
+  .pathway-step p{
+    font-size:14px;
+    color:#B9D6CC;
+  }
+  @media(max-width:880px){
+    .pathway{ padding:44px 26px; }
+    .pathway-steps{ grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:520px){
+    .pathway-steps{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- DEPARTMENTS ---------- */
+  .dept-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .dept-row{
+    display:grid;
+    grid-template-columns:56px 1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:26px 4px;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .2s ease;
+  }
+  .dept-row:first-child{ border-top:1px solid var(--line); }
+  .dept-row:hover{ padding-left:12px; }
+  .dept-row .mono{ color:var(--sage); font-size:13px; }
+  .dept-row h3{ font-size:20px; }
+  .dept-row .desc{ color:var(--ink-soft); font-size:14px; margin-top:4px; }
+  .dept-row .arrow{
+    width:20px; height:20px; color:var(--teal-2);
+    transition:transform .2s ease;
+  }
+  .dept-row:hover .arrow{ transform:translateX(4px); }
+
+  /* ---------- DOCTORS ---------- */
+  .doctors-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .doctor-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .doctor-photo{
+    aspect-ratio:1/1;
+    background:linear-gradient(155deg,var(--sage),var(--teal-2));
+    display:flex;
+    align-items:flex-end;
+    padding:16px;
+  }
+  .doctor-info{ padding:18px 18px 22px; }
+  .doctor-info h3{ font-size:16.5px; margin-bottom:3px; }
+  .doctor-info .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--coral-dark);
+    margin-bottom:10px;
+    display:block;
+  }
+  .doctor-info p{ font-size:13.5px; color:var(--ink-soft); }
+  @media(max-width:880px){
+    .doctors-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:40px;
+    align-items:center;
+    background:var(--bg-alt);
+    border-radius:16px;
+    padding:56px;
+  }
+  .testimonial-mark{
+    font-family:'Fraunces', serif;
+    font-size:96px;
+    color:var(--sage);
+    line-height:0.7;
+  }
+  .testimonial blockquote{
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    line-height:1.4;
+    color:var(--teal);
+    font-weight:500;
+    margin-bottom:18px;
+  }
+  .testimonial cite{
+    font-style:normal;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  @media(max-width:700px){
+    .testimonial{ grid-template-columns:1fr; padding:36px 26px; text-align:left; }
+    .testimonial-mark{ display:none; }
+  }
+
+  /* ---------- LOCATIONS / CTA ---------- */
+  .cta-band{
+    background:var(--teal);
+    border-radius:16px;
+    padding:56px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .cta-band h2{ color:#fff; font-size:30px; margin-bottom:12px; }
+  .cta-band p{ color:#B9D6CC; font-size:15.5px; margin-bottom:0; }
+  .cta-band-actions{ display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end; }
+  @media(max-width:700px){
+    .cta-band{ grid-template-columns:1fr; padding:40px 26px; text-align:left; }
+    .cta-band-actions{ justify-content:flex-start; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:60px 0 34px;
+  }
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:48px;
+  }
+  .footer-brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--teal);
+    margin-bottom:12px;
+  }
+  .footer-top p{ color:var(--ink-soft); font-size:14px; max-width:280px; }
+  .footer-col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:16px;
+  }
+  .footer-col ul li{ margin-bottom:10px; }
+  .footer-col ul li a{
+    color:var(--ink-soft);
+    font-size:14px;
+    transition:color .15s ease;
+  }
+  .footer-col ul li a:hover{ color:var(--teal); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  @media(max-width:880px){
+    .footer-top{ grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:520px){
+    .footer-top{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-emergency">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Emergency Department open 24/7 — <strong>(555) 019-2400</strong>
+      </div>
+      <div>4400 Harrow Lane, Cedar Falls · MyChart patient portal</div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="wrap" aria-label="Primary">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" stroke="#123F3B" stroke-width="1.6"/>
+          <path d="M4 16H10L13 9L18 23L21 16H28" stroke="#E2643F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        GH
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Care areas</a></li>
+        <li><a href="#pathway">Visiting us</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#doctors">Physicians</a></li>
+        <li><a href="#locations">Locations</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">Patient portal</a>
+        <a href="#" class="btn btn-primary">Book a visit</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="padding-top:76px;">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Cedar Falls · Level II Trauma Center</span>
+          <h1>Steady hands,<br> for every <em>heartbeat</em> in this county.</h1>
+          <p class="lede">GH has treated Cedar Falls families since 1961 — from routine checkups to the middle-of-the-night calls that can't wait. Same-week appointments, a 24/7 emergency floor, and a care team that remembers your name.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary">Book an appointment</a>
+            <a href="#" class="btn btn-ghost">Find a doctor</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>63</strong>
+              <span>years serving Cedar Falls</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>emergency &amp; trauma care</span>
+            </div>
+            <div>
+              <strong>340+</strong>
+              <span>physicians on staff</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="Illustration of a heart-rate monitor line, representing continuous patient monitoring">
+          <span class="hero-visual-label mono">MONITOR — BED 4</span>
+          <svg viewBox="0 0 400 420" preserveAspectRatio="none">
+            <path class="ekg-line" d="M-20 210 L60 210 L80 170 L100 250 L120 90 L140 300 L165 210 L400 210" />
+            <path class="ekg-line" d="M-20 210 L60 210 L80 170 L100 250 L120 90 L140 300 L165 210 L400 210" transform="translate(0,60)" opacity="0.4"/>
+            <path class="ekg-line" d="M-20 210 L60 210 L80 170 L100 250 L120 90 L140 300 L165 210 L400 210" transform="translate(0,120)" opacity="0.18"/>
+            <path class="ekg-glow" d="M-20 210 L60 210 L80 170 L100 250 L120 90 L140 300 L165 210 L400 210" />
+          </svg>
+          <div class="hero-visual-card">
+            <div class="top"><span>PATIENT VITALS</span><span>LIVE</span></div>
+            <div class="bpm">72 <span style="font-size:13px; font-family:'IBM Plex Mono',monospace; color:#B9D6CC;">bpm, resting</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="wrap">
+        <div class="strip-item"><strong>8 min</strong> average ER triage time</div>
+        <div class="strip-item"><strong>4.8/5</strong> patient satisfaction, 2025</div>
+        <div class="strip-item"><strong>12</strong> specialty departments</div>
+        <div class="strip-item"><strong>3</strong> campus locations in the county</div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Care areas</span>
+          <h2>Whatever brought you here, there's a team for it.</h2>
+          <p>From a sprained ankle to a new diagnosis, our departments work as one chart, one team, one plan — so you never have to repeat your story twice.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 8.6c0 5.4-8.8 10.4-8.8 10.4S3.2 14 3.2 8.6a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
+            <h3>Emergency &amp; Trauma</h3>
+            <p>Level II trauma center staffed around the clock, with a dedicated pediatric bay and rapid-triage intake.</p>
+          </div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20.5c1.6-4 4.2-6 7.5-6s5.9 2 7.5 6"/></svg>
+            <h3>Primary &amp; Family Care</h3>
+            <p>Checkups, immunizations, and long-term care from physicians who follow your family across generations.</p>
+          </div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+            <h3>Women's &amp; Maternal Health</h3>
+            <p>Prenatal through postpartum support, a Level III NICU, and midwifery care for a birth plan that's truly yours.</p>
+          </div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="9"/></svg>
+            <h3>Cardiology</h3>
+            <p>From stress tests to cardiac rehab, our heart center is built around catching what a routine visit might miss.</p>
+          </div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4v6l-4 8a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-4-8V4"/><path d="M8.5 4h7"/></svg>
+            <h3>Oncology &amp; Infusion</h3>
+            <p>A calm, sunlit infusion center and a tumor board that meets weekly to review every case as a team.</p>
+          </div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 20v-5a6 6 0 0 1 12 0v5"/><path d="M4 20h16M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+            <h3>Orthopedics &amp; Rehab</h3>
+            <p>Sports injuries, joint replacement, and physical therapy under one roof, with same-week evaluations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pathway">
+      <div class="wrap">
+        <div class="pathway">
+          <div class="section-head">
+            <span class="eyebrow" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#DCEAE5;">Visiting us</span>
+            <h2>What actually happens when you come in.</h2>
+            <p>No mystery, no guesswork — here's the path from check-in to care.</p>
+          </div>
+          <div class="pathway-steps">
+            <div class="pathway-step">
+              <span class="num">01 / CHECK IN</span>
+              <h3>Register at the desk</h3>
+              <p>Bring an ID and insurance card, or check in online ahead of time to skip the line.</p>
+            </div>
+            <div class="pathway-step">
+              <span class="num">02 / TRIAGE</span>
+              <h3>Meet a nurse</h3>
+              <p>A quick vitals check and conversation about what's going on, so the right team is ready.</p>
+            </div>
+            <div class="pathway-step">
+              <span class="num">03 / CARE</span>
+              <h3>See your physician</h3>
+              <p>Tests, imaging, or treatment happen where you're already seated, with results explained plainly.</p>
+            </div>
+            <div class="pathway-step">
+              <span class="num">04 / FOLLOW-UP</span>
+              <h3>Leave with a plan</h3>
+              <p>A written summary, any prescriptions, and a follow-up appointment before you head home.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Departments</span>
+          <h2>Explore by department</h2>
+          <p>A closer look at how each floor is organized, and who you'll meet there.</p>
+        </div>
+        <div class="dept-list">
+          <a href="#" class="dept-row">
+            <span class="mono">01</span>
+            <div><h3>Cardiology &amp; Vascular</h3><div class="desc">Heart health, from prevention screenings to post-surgical rehab.</div></div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#" class="dept-row">
+            <span class="mono">02</span>
+            <div><h3>Pediatrics</h3><div class="desc">A dedicated wing built for kids, from newborn checkups to teen sports medicine.</div></div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#" class="dept-row">
+            <span class="mono">03</span>
+            <div><h3>Orthopedics</h3><div class="desc">Joint, spine, and sports medicine care with an on-site imaging suite.</div></div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#" class="dept-row">
+            <span class="mono">04</span>
+            <div><h3>Behavioral Health</h3><div class="desc">Outpatient counseling and psychiatric care in a private, quiet setting.</div></div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#" class="dept-row">
+            <span class="mono">05</span>
+            <div><h3>Radiology &amp; Imaging</h3><div class="desc">MRI, CT, and ultrasound with same-day reads for urgent referrals.</div></div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Physicians</span>
+          <h2>Meet a few of our physicians</h2>
+          <p>340+ physicians across 12 departments — here are some of the faces you might meet.</p>
+        </div>
+        <div class="doctors-grid">
+          <div class="doctor-card">
+            <div class="doctor-photo"></div>
+            <div class="doctor-info">
+              <h3>Dr. Elena Rossovich</h3>
+              <span class="role">Cardiology</span>
+              <p>18 years treating heart patients across the county.</p>
+            </div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-photo"></div>
+            <div class="doctor-info">
+              <h3>Dr. Marcus Webb</h3>
+              <span class="role">Emergency Medicine</span>
+              <p>Leads the trauma floor's overnight rotation.</p>
+            </div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-photo"></div>
+            <div class="doctor-info">
+              <h3>Dr. Priya Anand</h3>
+              <span class="role">Pediatrics</span>
+              <p>Known around Cedar Falls for her Saturday clinics.</p>
+            </div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-photo"></div>
+            <div class="doctor-info">
+              <h3>Dr. Samuel Okafor</h3>
+              <span class="role">Orthopedic Surgery</span>
+              <p>Specializes in sports injuries and joint replacement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="testimonial">
+          <div class="testimonial-mark" aria-hidden="true">&ldquo;</div>
+          <div>
+            <blockquote>They kept my mother's whole care team talking to each other. I never once had to explain her history from scratch — it was already in the room.</blockquote>
+            <cite>— A. Chen, patient family member, Cardiology unit</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="locations">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Three campuses, one record.</h2>
+            <p>Cedar Falls Main · Harrow Road Outpatient · Lakeside Urgent Care — your chart follows you to any of them.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a href="#" class="btn btn-primary">Book an appointment</a>
+            <a href="#" class="btn btn-outline-light">Get directions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">GH</div>
+          <p>4400 Harrow Lane, Cedar Falls, since 1961. A nonprofit community hospital.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Care</h4>
+          <ul>
+            <li><a href="#">Emergency</a></li>
+            <li><a href="#">Primary care</a></li>
+            <li><a href="#">Specialties</a></li>
+            <li><a href="#">Find a doctor</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Patients</h4>
+          <ul>
+            <li><a href="#">Patient portal</a></li>
+            <li><a href="#">Billing</a></li>
+            <li><a href="#">Insurance accepted</a></li>
+            <li><a href="#">Visitor guidelines</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">(555) 019-2400</a></li>
+            <li><a href="#">Directions</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GH. Fictional institution for demonstration.</span>
+        <span>Privacy · Accessibility · Notice of nondiscrimination</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
